@@ -1,0 +1,81 @@
+/* Day 3 디자인을 유지하며 Bootstrap과 CSS Grid를 활용한 Day 1 개선 */
+:root {
+    --ink: #243b50;
+    --accent: #286b98;
+    --pale: #edf6fb;
+    --line: #dce8ef;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.7;
+    color: var(--ink);
+    background: #f3f7fa;
+}
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #d99430;
+    outline-offset: 3px;
+}
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { position: fixed; top: 12px; left: 12px; background: white; padding: 8px; z-index: 1100; }
+.site-navbar { background: #21465f; }
+.navbar-brand small { display: block; color: #c5e4f7; font-size: .65rem; letter-spacing: .13em; }
+.navbar-dark .navbar-nav .nav-link { color: #e5eff6; }
+.navbar-dark .navbar-nav .nav-link:hover { color: white; text-decoration: underline; }
+.resume-container {
+    max-width: 920px;
+    width: calc(100% - 32px);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: clamp(18px, 4vw, 40px);
+    box-shadow: 0 8px 28px rgba(33,70,95,.06);
+}
+.resume-header { padding-bottom: 28px; border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--accent); font-size: .75rem; letter-spacing: .09em; font-weight: 700; margin-bottom: 8px; }
+h1 { font-size: clamp(2rem,5vw,3rem); font-weight: 800; line-height: 1.2; }
+.subtitle { color: #526b7e; font-weight: 600; }
+.profile-photo { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 5px solid var(--pale); }
+.btn-primary { --bs-btn-bg: #286b98; --bs-btn-border-color: #286b98; --bs-btn-hover-bg: #215b81; --bs-btn-hover-border-color: #215b81; }
+section { margin-top: 36px; }
+h2 { border-left: 4px solid var(--accent); padding-left: 12px; font-size: 1.35rem; font-weight: 700; margin-bottom: 20px; }
+h3 { font-size: 1rem; font-weight: 700; }
+/* CSS Grid: 열 수가 화면과 가용 너비에 맞추어 자동 조정 */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 12px;
+    padding: 0;
+    margin: 24px 0 0;
+    list-style: none;
+}
+.info-grid li { min-width: 0; padding: 12px; background: var(--pale); border-radius: 8px; overflow-wrap: anywhere; }
+.info-grid strong { display: block; color: #44677e; font-size: .8rem; }
+/* Flexbox: 태그와 같이 길이가 다른 요소들을 자연스럽게 배치 */
+.skills-container { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 20px; }
+.skill-tag { background: var(--pale); color: #215b81; padding: 8px 14px; font-size: .9rem; }
+.preference-card { border-color: var(--line); border-radius: 10px; }
+.table { min-width: 300px; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); }
+.table thead th { background: var(--pale); }
+.table caption { color: #526b7e; caption-side: top; }
+.form-control { border-color: #aebfcc; }
+.form-label { font-weight: 600; font-size: .9rem; }
+.muted { color: #526b7e; font-size: .9rem; }
+footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: #526b7e; font-size: .8rem; }
+/* Bootstrap md breakpoint와 동일한 화면 전환 기준 */
+@media (max-width: 767.98px) {
+    .profile-photo { width: 120px; height: 120px; }
+    .resume-container { border-radius: 12px; }
+    h2 { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+@media print {
+    body { background: white; }
+    .site-navbar, .skip-link, #contact, .btn { display: none !important; }
+    .resume-container { width: 100%; max-width: none; margin: 0 !important; padding: 0; border: 0; box-shadow: none; }
+    section { break-inside: avoid; }
+}
