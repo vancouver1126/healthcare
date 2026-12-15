@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하치와레의 이력서</title>
+    <link rel="stylesheet" href="resume_style.css">
+</head>
+<body>
+    <main class="resume">
+        <header class="intro">
+            <img class="profile-photo" src="../profile.png" alt="하치와레 프로필 사진">
+            <h1>하치와레</h1>
+            <p class="subtitle">Self Introduction</p>
+            <p>룰루랄라! 상냥한 고양이 하치와레입니다.</p>
+            <a href="https://github.com/vancouver1126">우리 집 놀러오기</a>
+        </header>
+
+        <section id="profile">
+            <h2>Profile</h2>
+            <ul class="profile-list">
+                <li>이름: 하치와레</li>
+                <li>과: 고양이과</li>
+                <li>생년월일: 2020년 5월 1일</li>
+                <li>성별: 모름</li>
+                <li>집: 동굴</li>
+            </ul>
+        </section>
+
+        <section id="hobby">
+            <h2>Hobby &amp; Preference</h2>
+            <ol>
+                <li>취미: 클래식 기타 연주, 노래, 사진 찍기, 요리</li>
+                <li>주식: 우동, 소금 주먹밥</li>
+                <li>성격: 상냥함</li>
+                <li>버릇: 집중할 때 혀를 내밈</li>
+            </ol>
+        </section>
+
+        <section id="experience">
+            <h2>Career &amp; Work Experience</h2>
+            <div class="table-wrap">
+                <table>
+                    <caption>경력 및 자격증</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">회사명</th>
+                            <th scope="col">자격증</th>
+                            <th scope="col">토벌 실력</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>먼작귀</td>
+                            <td>제초 5급</td>
+                            <td>하급</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Send Cover Letter</h2>
+            <p class="note">학습용 양식이며 실제 이메일 전송 기능은 없습니다.</p>
+            <form class="contact-form">
+                <label for="emailInput">담당자 이메일</label>
+                <input id="emailInput" name="email" type="email" placeholder="email@example.com">
+                <label for="companyInput">회사명</label>
+                <input id="companyInput" name="company" type="text" placeholder="(주)Paper Company">
+                <button type="button" disabled>이력서 전송하기 (예시)</button>
+            </form>
+        </section>
+        <footer>HACHIWARE · HTML/CSS Day 2 Assignment</footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* External CSS: HTML의 구조와 스타일을 분리한다. */
+/* Box Model: 지정한 너비에 padding과 border를 포함한다. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f3f7fa;
+    color: #243b50;
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* margin의 auto로 본문을 가로 가운데 정렬 */
+.resume {
+    width: 90%;
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 36px;
+    background-color: #ffffff;
+    border: 1px solid #dce8ef;
+    border-radius: 12px;
+}
+
+.intro {
+    text-align: center;
+    padding-bottom: 24px;
+    border-bottom: 2px solid #286b98;
+}
+
+.profile-photo {
+    display: block;
+    width: 150px;
+    height: 150px;
+    max-width: 100%;
+    margin: 0 auto 16px;
+    border: 4px solid #edf6fb;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+h1 {
+    margin: 8px 0;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #526b7e;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+a {
+    color: #286b98;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+section {
+    margin-top: 28px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    padding-left: 12px;
+    border-left: 4px solid #286b98;
+    margin: 0 0 16px;
+}
+
+.profile-list {
+    padding: 14px 14px 14px 32px;
+    background-color: #edf6fb;
+    border-radius: 8px;
+    list-style-type: square;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 260px;
+    border-collapse: collapse;
+}
+
+caption {
+    text-align: left;
+    font-size: 14px;
+    color: #526b7e;
+    padding-bottom: 8px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #dce8ef;
+    text-align: center;
+}
+
+th {
+    background-color: #edf6fb;
+    font-weight: 600;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.contact-form input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 10px;
+    border: 1px solid #aebfcc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+input:focus-visible, a:focus-visible {
+    outline: 2px solid #286b98;
+    outline-offset: 2px;
+}
+
+button {
+    margin-top: 16px;
+    padding: 10px 16px;
+    border: 1px solid #dce8ef;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+}
+
+button:disabled {
+    color: #526b7e;
+    background-color: #e3ebf0;
+    cursor: not-allowed;
+}
+
+.note, footer {
+    color: #526b7e;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid #dce8ef;
+    text-align: center;
+}
+
+/* Responsive Design: 작은 화면에서 여백 및 글자 크기 조절 */
+@media (max-width: 600px) {
+    .resume {
+        width: calc(100% - 24px);
+        margin: 12px auto;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .profile-photo {
+        width: 110px;
+        height: 110px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
